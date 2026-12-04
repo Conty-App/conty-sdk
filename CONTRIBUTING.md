@@ -77,7 +77,7 @@ A publicação no npm sai pelo workflow `.github/workflows/release.yml`, com tru
 
 1. Suba a versão no `package.json` de cada pacote que muda (`packages/node`, `packages/web`, `packages/react-native`).
 2. Faça o merge na `main`.
-3. Crie um release no GitHub. O workflow roda lint, typecheck, testes e build e publica só os pacotes cuja versão ainda não está no npm. Também dá para rodar pelo `workflow_dispatch`.
+3. Crie um release no GitHub, com a tag num commit da `main`. O workflow roda lint, typecheck, testes e build e publica só os pacotes cuja versão ainda não está no npm. Release de commit que não está na `main` é recusado antes de publicar, e o workflow não roda à mão.
 
 Cada pacote tem um Trusted Publisher no npm com: GitHub Actions, org `Conty-App`, repositório `conty-sdk`, workflow `release.yml`, environment `npm`.
 

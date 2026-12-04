@@ -70,4 +70,4 @@ Pasta por domínio, mesmo nome do core quando o conceito é o mesmo. Cada pasta 
 
 ## Release
 
-Automatizado por `.github/workflows/release.yml`. Publicar um GitHub Release (ou rodar o workflow à mão) roda lint, typecheck, testes e build e publica no npm por trusted publishing cada pacote (`node`, `web`, `react-native`) cuja versão do `package.json` ainda não existe no npm; versão já publicada é pulada. Para lançar: bump de versão no `package.json` do pacote no PR e, depois do merge, publicar o Release.
+Automatizado por `.github/workflows/release.yml`. Publicar um GitHub Release com a tag num commit da `main` roda lint, typecheck, testes e build e publica no npm por trusted publishing cada pacote (`node`, `web`, `react-native`) cuja versão do `package.json` ainda não existe no npm; versão já publicada é pulada. Para lançar: bump de versão no `package.json` do pacote no PR e, depois do merge, publicar o Release. O workflow não roda à mão e recusa release de commit fora da `main`.
